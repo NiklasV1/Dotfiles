@@ -168,7 +168,7 @@ alias yesterday="nvim ~/Notes/Daily-Notes/$(date --date="yesterday" +%d-%m-%Y).m
 # Start day
 alias krokodil=~/Scripts/start-day.sh
 
-alias vibe="opencode --continue --hostname 127.0.0.1 --port 4096"
+alias vibe="opencode"
 
 # Tmuxinator
 tmux_environments=(~/.config/tmuxinator/*.yml(:t:r))

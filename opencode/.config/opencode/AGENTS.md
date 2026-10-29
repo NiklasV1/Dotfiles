@@ -2,6 +2,10 @@
 
 NEVER install any new node packages. Do not deviate from this requirement at all. I already have all the packages I need and more. For the love of god I do not need more node packages.
 
+# Building
+
+Don't always do a full build after everything you do. I can do that.
+
 # Output
 
 Please always try to keep your answers as concise as possible, without losing important meaning.

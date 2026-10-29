@@ -150,6 +150,7 @@ hl("@private-property-declaration", { link = "Declaration" })
 hl("@tag.html", { link = "Declaration" })
 hl("@tag.angular", { link = "Declaration" })
 hl("@tag.astro", { link = "Declaration" })
+hl("@function.method.typescript", { link = "Declaration" })
 
 -- 2. Strings are green
 hl("String", { fg = colors.green700 })
@@ -189,6 +190,7 @@ hl("Repeat", { link = "BaseColor" })
 hl("Label", { link = "BaseColor" })
 hl("@variable", { link = "BaseColor" })
 hl("@lsp", { link = "BaseColor" })
+hl("@markup.link.label.html", { link = "BaseColor" })
 
 -- Markdown
 hl("@markup.list.checked", { fg = colors.green900, bg = colors.green200 })

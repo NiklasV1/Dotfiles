@@ -209,3 +209,11 @@ export NPM_CAPAWESOME_TOKEN=""
 
 export NX_TUI=false
 export CHROME_BIN=chromium
+
+# pnpm
+export PNPM_HOME="/home/niklasv/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end

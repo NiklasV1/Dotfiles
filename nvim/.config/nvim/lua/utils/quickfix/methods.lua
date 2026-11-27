@@ -1,39 +1,38 @@
 local M = {}
 
 M.get_symbols = function(symbol_kind)
-	local params = { textDocument = vim.lsp.util.make_text_document_params() }
+	local bufnr = vim.api.nvim_get_current_buf()
+	local method = "textDocument/documentSymbol"
+	local clients = vim.lsp.get_clients({ bufnr = bufnr, method = method })
+	if #clients == 0 then
+		vim.print("No symbols found.")
+		return
+	end
 
-	vim.lsp.buf_request(0, "textDocument/documentSymbol", params, function(err, result, _, _)
-		if err or not result then
-			vim.print("No symbols found.")
-			return
-		end
+	local params = { textDocument = vim.lsp.util.make_text_document_params(bufnr) }
+	local kind = vim.lsp.protocol.SymbolKind[symbol_kind]
 
+	vim.lsp.buf_request_all(bufnr, method, params, function(responses)
 		local items = {}
-		local bufnr = vim.api.nvim_get_current_buf()
-
-		local function handle_symbol(symbol)
-			local range = symbol.selectionRange or symbol.range
-
-			if symbol.kind == symbol_kind then
-				table.insert(items, {
-					bufnr = bufnr,
-					lnum = range.start.line + 1,
-					col = range.start.character + 1,
-					text = symbol.name .. " [" .. symbol.kind .. "]",
-				})
-			end
-
-			-- handle nested symbols (classes, methods, etc.)
-			if symbol.children then
-				for _, child in ipairs(symbol.children) do
-					handle_symbol(child)
+		local seen = {}
+		for _, client in ipairs(clients) do
+			local response = responses[client.id]
+			if response and not response.err and response.result then
+				for _, item in ipairs(vim.lsp.util.symbols_to_items(response.result, bufnr, client.offset_encoding)) do
+					if item.kind == kind then
+						local key = table.concat({ item.filename, item.lnum, item.col, item.text }, "\0")
+						if not seen[key] then
+							seen[key] = true
+							table.insert(items, item)
+						end
+					end
 				end
 			end
 		end
 
-		for _, symbol in ipairs(result) do
-			handle_symbol(symbol)
+		if #items == 0 then
+			vim.print("No symbols found.")
+			return
 		end
 
 		vim.fn.setqflist({}, " ", {

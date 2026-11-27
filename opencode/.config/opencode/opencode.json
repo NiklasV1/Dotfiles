@@ -15,6 +15,7 @@
     "translation-editor": {
       "type": "local",
       "command": [
+        "zsh",
         "/home/niklasv/translation-mcp.zsh"
       ],
       "enabled": false

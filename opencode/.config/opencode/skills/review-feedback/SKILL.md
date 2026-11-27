@@ -13,7 +13,7 @@ description: >
 ## Boundaries
 
 - This is a discussion and handoff workflow, not an implementation workflow.
-  Do not edit code, commit, push, reply on GitHub, or resolve threads yourself.
+  Do not edit code, commit, push, post GitHub replies, or resolve threads yourself.
   The only file created is the handoff, using `handoff-plan` after approval.
 - Use the GitHub MCP server for PR data. Discover available tools rather than
   guessing names or substituting the GitHub CLI. If access or necessary data
@@ -105,8 +105,8 @@ After every problem has an agreed disposition, show:
   determine ordering, but do not collapse several problems into one step.
 - A brief list of already-addressed, declined, and deferred problems with
   rationale and any explicitly approved GitHub follow-up.
-- A final step for the implementation agent to reply and resolve through
-  GitHub MCP, subject to the safeguards below.
+- A final step for the implementation agent to resolve addressed threads
+  through GitHub MCP, subject to the safeguards below.
 
 **Gate 2:** Ask the user to review the plan and say `continue` to approve the
 handoff. Stop. If the user requests changes, revisit affected decisions and
@@ -138,7 +138,7 @@ Supply these essentials to the handoff:
 - Non-fix decisions, relevant constraints, and no unapproved extra work.
 - The following final checklist step, after implementation and verification:
 
-### Required final handoff step: GitHub replies and resolution
+### Required final handoff step: GitHub thread resolution
 
 Instruct the implementation agent to:
 
@@ -146,18 +146,12 @@ Instruct the implementation agent to:
    and their verified behavior are present in the pushed PR, not just locally.
    If they are not pushed, stop and ask the user to push; do not automatically
    commit or push. Reassess relevant changes made since the handoff.
-2. Reply to addressed review threads using GitHub MCP, briefly describing the
-   actual fix and verification, with commit references where useful. Every
-   message posted on the user's behalf starts with `🤖 Agent says:`. Do not
-   claim tests passed unless they actually ran successfully.
-3. Resolve only threads whose concerns are verified addressed by the pushed
+2. Resolve only threads whose concerns are verified addressed by the pushed
    fixes, or verified already addressed/obsolete with the user's agreement.
    GitHub's outdated flag alone is never sufficient. When several problems
    share a thread, all must be addressed or explicitly approved for resolution.
-4. Leave deferred or declined concerns unresolved unless the user explicitly
+3. Leave deferred or declined concerns unresolved unless the user explicitly
    approved resolution. Do not post rejection or deferral replies without
    explicit user approval of that follow-up.
-5. Before posting, check existing replies to avoid duplicate messages. Post
-   the reply before resolving; if posting fails, leave the thread unresolved.
-   Report any failures and outstanding threads honestly. Do not touch newly
+4. Report any failures and outstanding threads honestly. Do not touch newly
    discovered threads outside the agreed scope without user approval.

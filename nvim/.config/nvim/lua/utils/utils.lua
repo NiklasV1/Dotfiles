@@ -13,7 +13,7 @@ return {
 		if terminalMode == "zsh" then
 			vim.cmd("split | term zsh -c '" .. command .. "'")
 		else
-			vim.cmd("split term://" .. command)
+			vim.cmd("split | terminal " .. command)
 		end
 
 		if cursorMode == "INSERT" then

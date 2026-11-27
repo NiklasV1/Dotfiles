@@ -151,6 +151,7 @@ hl("@tag.html", { link = "Declaration" })
 hl("@tag.angular", { link = "Declaration" })
 hl("@tag.astro", { link = "Declaration" })
 hl("@function.method.typescript", { link = "Declaration" })
+-- hl("@lsp.typemod.property.declaration.typescript", { link = "Declaration" })
 
 -- 2. Strings are green
 hl("String", { fg = colors.green700 })
@@ -161,6 +162,7 @@ hl("Constant", { fg = colors.purple800 })
 hl("Number", { link = "Constant" })
 hl("Boolean", { link = "Constant" })
 hl("Float", { link = "Constant" })
+-- hl("@lsp.typemod.property.readonly.typescript", { link = "Constant" })
 
 -- 4. Comments are dark-red
 hl("Comment", { fg = colors.red800 })

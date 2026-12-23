@@ -1,3 +1,9 @@
 /pgcli/.config/pgcli/history
 /pgcli/.config/pgcli/log
 /opencode/.config/opencode/service.json
+
+# Pi: track only explicitly reviewed configuration.
+/pi/.pi/*
+!/pi/.pi/agent/
+/pi/.pi/agent/*
+!/pi/.pi/agent/settings.json

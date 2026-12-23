@@ -1,9 +1,33 @@
 # Config relating to the Lazygit UI
 gui:
+  showCommandLog: false
+  colorScheme: light
   theme:
-    # Background color of selected line.
+    authorColors:
+      '*': "#222222"
+    optionsTextColor:
+      - "#222222"
+    activeBorderColor:
+      - green
+      - bold
+    inactiveBorderColor:
+      - "#626262"
+    searchingActiveBorderColor:
+      - "#b44d12"
+      - bold
+
+    # Keep the existing gray selection.
     selectedLineBgColor:
       - "#e0e0e0"
+
+    cherryPickedCommitFgColor:
+      - "#222222"
+    cherryPickedCommitBgColor:
+      - "#e0e8f9"
+    markedBaseCommitFgColor:
+      - "#222222"
+    markedBaseCommitBgColor:
+      - "#feefb3"
 
   # Window border style.
   # One of 'rounded' (default) | 'single' | 'double' | 'hidden'

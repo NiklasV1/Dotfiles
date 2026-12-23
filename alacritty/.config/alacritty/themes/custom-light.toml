@@ -6,6 +6,18 @@ foreground = '#222222'
 text = '#FCFCFC'
 cursor = '#222222'
 
+[colors.selection]
+text = '#222222'
+background = '#E0E8F9'
+
+[colors.search.matches]
+foreground = '#222222'
+background = '#FEEFB3'
+
+[colors.search.focused_match]
+foreground = '#222222'
+background = '#FADB5F'
+
 [colors.normal]
 black = '#222222'
 red = '#AB091E'
@@ -16,12 +28,13 @@ magenta = '#960888'
 cyan = '#35469C'
 white = '#515151'
 
+# Match the normal ANSI palette to keep bright colors readable and restrained.
 [colors.bright]
-black = '#7E7E7E'
-red = '#E12D39'
-green = '#3F9142'
-yellow = '#F0B429'
-blue = '#647ACB'
-magenta = '#E019D0'
-cyan = '#647ACB'
-white = '#FCFCFC'
+black = '#222222'
+red = '#AB091E'
+green = '#207227'
+yellow = '#B44D12'
+blue = '#35469C'
+magenta = '#960888'
+cyan = '#35469C'
+white = '#515151'

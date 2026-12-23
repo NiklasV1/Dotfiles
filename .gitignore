@@ -7,3 +7,6 @@
 !/pi/.pi/agent/
 /pi/.pi/agent/*
 !/pi/.pi/agent/settings.json
+!/pi/.pi/agent/extensions/
+/pi/.pi/agent/extensions/*
+!/pi/.pi/agent/extensions/tuicr-review.ts

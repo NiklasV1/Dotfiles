@@ -7,6 +7,9 @@
 !/pi/.pi/agent/
 /pi/.pi/agent/*
 !/pi/.pi/agent/settings.json
+!/pi/.pi/agent/themes/
+/pi/.pi/agent/themes/*
+!/pi/.pi/agent/themes/custom-light-v3.json
 !/pi/.pi/agent/extensions/
 /pi/.pi/agent/extensions/*
 !/pi/.pi/agent/extensions/tuicr-review.ts

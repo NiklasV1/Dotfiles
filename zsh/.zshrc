@@ -7,17 +7,8 @@ export SHELL=/usr/bin/zsh
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
-
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+# Keep Oh My Zsh's helpers, but define the prompt below.
+ZSH_THEME=""
 
 # Uncomment the following line to use case-sensitive completion.
 # CASE_SENSITIVE="true"
@@ -79,7 +70,25 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
+# Minimal light prompt: distinguish Git branches, dirty worktrees, and failures.
+PROMPT='%c$(git_prompt_info) %(?.>.%B%F{#AB091E}>%f%b) '
+ZSH_THEME_GIT_PROMPT_PREFIX=' git:(%F{#35469C}'
+ZSH_THEME_GIT_PROMPT_SUFFIX=''
+ZSH_THEME_GIT_PROMPT_CLEAN='%f)'
+ZSH_THEME_GIT_PROMPT_DIRTY='%F{#B44D12}~%f)'
+
+# Keep completion candidates neutral and highlight the selected match.
+# complist takes raw SGR values: #222222 on #E0E8F9.
+zstyle ':completion:*' list-colors 'ma=38;2;34;34;34;48;2;224;232;249' \
+  'di=0' 'ln=0' 'pi=0' 'so=0' 'bd=0' 'cd=0' 'or=0' 'su=0' 'sg=0' \
+  'tw=0' 'ow=0' 'st=0' 'ex=0'
+zstyle -d ':completion:*:*:kill:*:processes' list-colors
+
 set -o vi
+zle_highlight=(
+  'region:fg=#222222,bg=#E0E8F9'
+  'isearch:fg=#222222,bg=#FEEFB3'
+)
 
 source $HOME/.sdkman/bin/sdkman-init.sh
 

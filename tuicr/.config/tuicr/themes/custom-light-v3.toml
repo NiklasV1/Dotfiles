@@ -1,0 +1,54 @@
+# Colors from Neovim's custom-light-v3. The terminal supplies the panel background by default.
+panel_bg = "#FCFCFC"
+bg_highlight = "#E0E8F9"
+fg_primary = "#222222"
+fg_secondary = "#515151"
+fg_dim = "#626262"
+
+# tuicr blends these line backgrounds toward the diff foreground for changed words.
+diff_add = "#0E5814"
+diff_add_bg = "#EFFBF0"
+diff_del = "#AB091E"
+diff_del_bg = "#FFF0F0"
+diff_context = "#222222"
+diff_hunk_header = "#626262"
+expanded_context_fg = "#626262"
+
+syntax_add_bg = "#EFFBF0"
+syntax_del_bg = "#FFF0F0"
+syntax_theme = "custom-light-v3.tmTheme"
+
+file_added = "#207227"
+file_modified = "#35469C"
+file_deleted = "#AB091E"
+file_renamed = "#515151"
+
+reviewed = "#207227"
+# tuicr also uses this color to derive the search highlight from panel_bg.
+pending = "#B44D12"
+
+comment_note = "#515151"
+comment_suggestion = "#35469C"
+comment_issue = "#AB091E"
+comment_praise = "#207227"
+
+border_focused = "#35469C"
+border_unfocused = "#7E7E7E"
+status_bar_bg = "#E1E1E1"
+cursor_color = "#626262"
+cursor_line_bg = "#E1E1E1"
+selection_marker = "#35469C"
+branch_name = "#35469C"
+help_indicator = "#515151"
+
+message_info_fg = "#222222"
+message_info_bg = "#E1E1E1"
+message_warning_fg = "#222222"
+message_warning_bg = "#FEEFB3"
+message_error_fg = "#222222"
+message_error_bg = "#FFE3E3"
+update_badge_fg = "#222222"
+update_badge_bg = "#FEEFB3"
+
+mode_fg = "#222222"
+mode_bg = "#E0E8F9"

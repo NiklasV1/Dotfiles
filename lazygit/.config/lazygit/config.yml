@@ -11,7 +11,7 @@ gui:
       - green
       - bold
     inactiveBorderColor:
-      - "#626262"
+      - "#3B3B3B"
     searchingActiveBorderColor:
       - "#b44d12"
       - bold
